@@ -31,18 +31,20 @@ export const CreateStudentDialog = (props: Props) => {
             <div className={ Classes.DIALOG_BODY }>
                 <div>
                     <FormGroup label="Nome" labelFor="name-input">
-                        <InputGroup id="name-input" placeholder="name"
-                                    onChange={ event => {
+                        <InputGroup id="name-input" placeholder="Nome"
+                                    required
+                                    onChange={event => {
                                         setName(event.target.value);
-                                    } }/>
+                                    }}/>
                     </FormGroup>
                 </div>
                 <div>
                     <FormGroup label="Cognome" labelFor="surname-input">
-                        <InputGroup id="surname-input" placeholder="surname"
-                                    onChange={ event => {
+                        <InputGroup id="surname-input" placeholder="Cognome"
+                                    required
+                                    onChange={event => {
                                         setSurname(event.target.value);
-                                    } }/>
+                                    }}/>
                     </FormGroup>
                 </div>
                 <div>
@@ -58,18 +60,20 @@ export const CreateStudentDialog = (props: Props) => {
                 </div>
                 <div>
                     <FormGroup label="Telefono" labelFor="tel-input">
-                        <InputGroup id="tel-input" placeholder="number"
-                                    onChange={ event => {
+                        <InputGroup id="tel-input" placeholder="Numero di telefono"
+                                    required
+                                    onChange={event => {
                                         setTel(event.target.value);
-                                    } }/>
+                                    }}/>
                     </FormGroup>
                 </div>
                 <div>
                     <FormGroup label="Email" labelFor="email-input">
                         <InputGroup id="email-input" placeholder="nome.cognome@gmail.com"
-                                    onChange={ event => {
+                                    required
+                                    onChange={event => {
                                         setEmail(event.target.value);
-                                    } }/>
+                                    }}/>
                     </FormGroup>
                 </div>
                 <div className="flex justify-end space-x-2">

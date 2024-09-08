@@ -10,8 +10,6 @@ interface Props {
     background?: string;
     styleType?: string;
     onClick?: () => void;
-    // inserire un booleano per ogni button
-    // e un callback per ogni pulsante
 }
 
 export const StudentItem = (props: Props) => {

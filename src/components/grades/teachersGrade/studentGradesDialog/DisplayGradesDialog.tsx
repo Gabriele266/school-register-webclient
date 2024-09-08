@@ -60,7 +60,6 @@ export const DisplayGradesDialog = (props: Props) => {
                             />
                     }
                 </div>
-
             </div>
         </Dialog>
     )

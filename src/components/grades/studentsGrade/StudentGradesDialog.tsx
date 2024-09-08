@@ -1,4 +1,4 @@
-import {Classes, Dialog, Spinner} from "@blueprintjs/core";
+import {Button, Classes, Dialog, Icon, Intent, Spinner} from "@blueprintjs/core";
 import {useCallback, useEffect, useState} from "react";
 import {instance} from "../../HomePage";
 import {Grade, Student} from "../../../domain/Entities";
@@ -65,15 +65,23 @@ export const StudentGradesDialog = (props: Props) => {
         <Dialog isOpen={props.isVisible} title="Visualizzazione voti"
                 onClose={props.onClose} className="min-h-min min-w-min">
             <div className={Classes.DIALOG_BODY}>
+                <div className="text-center mt-2 mb-5 text-l text-gray-500">
+                    Valutazioni di {props.student.name}
+                </div>
                 <nav className="button-group pb-3 flex justify-start">
                     <button
                         className="justify-self-start py-2 px-4 text-sm font-medium text-gray-900 bg-white rounded-l-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700">
-                            Materia</button>
-                        <button onClick={ ascendingSorted } className="py-2 px-4 text-sm font-medium text-gray-900 bg-white border-t border-b border-gray-200 hover:bg-gray-100 hover:text-blue-700">
-                            Crescente</button>
-                        <button className="py-2 px-4 text-sm font-medium text-gray-900 bg-white rounded-r-md border border-gray-200 hover:bg-gray-100 hover:text-blue-700">
-                            Decrescente</button>
-                    </nav>
+                        Materia
+                    </button>
+                    <button onClick={ascendingSorted}
+                            className="py-2 px-4 text-sm font-medium text-gray-900 bg-white border-t border-b border-gray-200 hover:bg-gray-100 hover:text-blue-700">
+                        Crescente
+                    </button>
+                    <button
+                        className="py-2 px-4 text-sm font-medium text-gray-900 bg-white rounded-r-md border border-gray-200 hover:bg-gray-100 hover:text-blue-700">
+                        Decrescente
+                    </button>
+                </nav>
 
                 <div className="flex-1">
                     {   //non si aggiorna la table
@@ -87,6 +95,11 @@ export const StudentGradesDialog = (props: Props) => {
                                         cellRenderer={index => <Cell>{grades[index].description}</Cell>}/>
                             </Table2>
                     }
+                </div>
+                <div className="w-full grid grid-cols-1 content-end mt-5">
+                    <Button intent={Intent.PRIMARY} icon={<Icon icon="cross"/>} onClick={props.onClose}>
+                        Chiudi
+                    </Button>
                 </div>
             </div>
         </Dialog>
