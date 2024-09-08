@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {instance} from "../HomePage";
 import {Student} from "../../domain/Entities";
 import {Button, Intent, Spinner} from "@blueprintjs/core";
@@ -37,6 +37,10 @@ export const StudentsSection = () => {
         })();
     }, [setIsLoading, setStudents]);
 
+
+    const handleCreate = useCallback((d: Student) => {
+        setStudents([...students, d])
+    }, [students, setStudents])
 
     return (
         <div className="flex-1">
@@ -97,9 +101,8 @@ export const StudentsSection = () => {
                 createStudentVisible &&
                 <CreateStudentDialog isVisible={createStudentVisible}
                                      onClose={
-                                         () => setCreateStudentVisible(false)
-
-                                     }
+                                         () => setCreateStudentVisible(false)}
+                                     onCreate={handleCreate}
                 />
             }
         </div>

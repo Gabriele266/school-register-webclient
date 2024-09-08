@@ -3,8 +3,10 @@ import {useCallback, useState} from 'react';
 import {instance} from "../../HomePage";
 import {timeToMs} from "../../utilities/functions/TsFuntions";
 import {BaseDialogProps} from "./ModifyStudentDialog";
+import {Student} from "../../../domain/Entities";
 
 interface Props extends BaseDialogProps {
+    onCreate: (d: Student) => void;
 }
 
 export const CreateStudentDialog = (props: Props) => {
@@ -21,6 +23,7 @@ export const CreateStudentDialog = (props: Props) => {
 
         await instance.post(`/students`, student);
 
+        props.onCreate(student as Student);
         props.onClose();
     }, [name, surname, email, birthDate, tel]);
 
