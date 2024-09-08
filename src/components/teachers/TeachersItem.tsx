@@ -14,11 +14,9 @@ interface Props {
 // * Creare diversi componenti con nomi completamente diversi, ad es: TeacherPreview, TeacherThumbinail, TeacherItem, TeacherCard, etc... NOTA: Mai usare i numeri 1, 2, 3, etc...
 
 export const TeacherItem = (props: Props) => {
-    //console.log("TeacherID-" + props.teacher.name + ": " +  props.teacher.id);
-
 
     return (
-        <div className="flex justify-between w-full bg-red-400 p-2 text-white">
+        <div className="flex justify-between  bg-red-400 p-2 text-white m-5 rounded-xl">
             <div>
                 {
                     props.teacher.name + ' ' + props.teacher.surname
@@ -26,7 +24,7 @@ export const TeacherItem = (props: Props) => {
             </div>
             <div> {props.teacher.subject}</div>
 
-            <div className="flex flex-row">{ props.actions }</div>
+            <div className="flex flex-row">{props.actions}</div>
         </div>
     );
 };

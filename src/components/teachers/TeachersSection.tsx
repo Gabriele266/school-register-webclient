@@ -31,15 +31,19 @@ export const TeachersSection = () => {
 
     return (
         <div className="flex-1">
+            <div className="text-center mt-10 font-bold">
+                Insegnanti
+            </div>
             {
                 isLoading ? <Spinner/> :
                     <div>
                         {
-                            teachers.map(it => <TeacherItem teacher={ it }
+                            teachers.map(it => <TeacherItem teacher={it}
                                                             actions={[<div>
-                                                                <Button icon="book" onClick={ () => {
+                                                                <Button icon="book" onClick={() => {
                                                                     setSelectedTeacher(it);
-                                                                    setTeacherGradesVisible(true) } }/>
+                                                                    setTeacherGradesVisible(true)
+                                                                }}/>
 
                                                                 <Button icon="edit" onClick={ () => {
                                                                     setSelectedTeacher(it);

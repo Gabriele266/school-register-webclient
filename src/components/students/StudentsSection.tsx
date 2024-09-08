@@ -40,28 +40,34 @@ export const StudentsSection = () => {
 
     return (
         <div className="flex-1">
+            <div className="text-center mt-10 font-bold">
+                Studenti iscritti
+            </div>
             {
                 isLoading ? <Spinner/> :
-                    <div>
+                    <div className="rounded-xl">
                         {
                             students.map(it => <StudentItem student={it}
                                                             actions={[<div>
-                                                                <Button icon="book" onClick={ () => {
+                                                                <Button icon="book" onClick={() => {
                                                                     setSelectedStudent(it);
-                                                                    setStudentGradesVisible(true)} }/>
+                                                                    setStudentGradesVisible(true)
+                                                                }}/>
 
-                                                                <Button icon="edit" onClick={ () => {
+                                                                <Button icon="edit" onClick={() => {
                                                                     setSelectedStudent(it);
-                                                                    setModifyStudentVisible(true)} }/>
+                                                                    setModifyStudentVisible(true)
+                                                                }}/>
 
-                                                                <Button icon="trash" minimal intent={ Intent.DANGER } onClick={ async () => {
-                                                                    await instance.delete(`/students/${ it.id }`);
-                                                                } }/>
+                                                                <Button icon="trash" minimal intent={Intent.DANGER}
+                                                                        onClick={async () => {
+                                                                            await instance.delete(`/students/${it.id}`);
+                                                                        }}/>
 
                                                             </div>]}
-                                                            showOnlyYear    //significa true
+                                                            showOnlyYear
                                                             showCompleteName
-                                                            styleType="flex justify-between gap-4 w-full bg-blue-400 p-2 text-white"
+                                                            styleType="flex justify-between gap-4 w-full bg-blue-400 p-2 text-white m-5 rounded-xl"
                             />)
                         }
 
@@ -89,8 +95,11 @@ export const StudentsSection = () => {
             </div>
             {
                 createStudentVisible &&
-                <CreateStudentDialog isVisible={ createStudentVisible }
-                                     onClose={ () => setCreateStudentVisible(false) }
+                <CreateStudentDialog isVisible={createStudentVisible}
+                                     onClose={
+                                         () => setCreateStudentVisible(false)
+
+                                     }
                 />
             }
         </div>

@@ -4,7 +4,8 @@ import {instance} from "../../HomePage";
 import {timeToMs} from "../../utilities/functions/TsFuntions";
 import {BaseDialogProps} from "./ModifyStudentDialog";
 
-interface Props extends BaseDialogProps { }
+interface Props extends BaseDialogProps {
+}
 
 export const CreateStudentDialog = (props: Props) => {
     const [name, setName] = useState('');
