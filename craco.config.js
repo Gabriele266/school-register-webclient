@@ -1,12 +1,9 @@
 /*
- * Copyright (c) 2021. Datafood srl
- * Developed by Revo Digital - revodigital.it
- * ---
- * Author: leonardoviada
- * File: craco.config.js
- * Project: mle-client
- * Committed last: 2021/10/14 @ 1517
- * ---
+ * Copyright (c) 2021-2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
  */
 
 // craco.config.js

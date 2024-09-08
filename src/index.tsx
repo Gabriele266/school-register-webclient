@@ -1,12 +1,9 @@
 /*
- * Copyright (c) 2022. Revo Digital 
- * ---
- * Author: gabriele
- * File: index.tsx
- * Project: school-register-webclient 
- * Committed last: 2022/5/26 @ 1638
- * ---
+ * Copyright (c) 2022-2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
  * Description:
+ *
  */
 
 import './style/index.css';

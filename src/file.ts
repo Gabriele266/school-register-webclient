@@ -1,12 +1,9 @@
 /*
- * Copyright (c) 2022-2022. Revo Digital
- * ---
- * Author: gabrielecavallo
- * File: file.ts
- * Project: school-register-webclient
- * Committed last: 2022/9/2 @ 117
- * ---
+ * Copyright (c) 2022-2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
  * Description:
+ *
  */
 
 export const isLongherThan = <T>(vett: number[], n: number): T => {

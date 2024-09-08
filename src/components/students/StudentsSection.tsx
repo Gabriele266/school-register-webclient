@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 import {useCallback, useEffect, useState} from "react";
 import {instance} from "../HomePage";
 import {Student} from "../../domain/Entities";
@@ -25,15 +33,6 @@ export const StudentsSection = () => {
             setStudents(response.data);
 
             setIsLoading(false);
-
-            /*
-            setTimeout(async () => {
-                const response = await instance.get('/students');
-                setStudents(response.data);
-
-                setIsLoading(false);
-            }, 1000);
-             */
         })();
     }, [setIsLoading, setStudents]);
 

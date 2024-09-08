@@ -1,13 +1,10 @@
 #!/bin/bash
 #
-# Copyright (c) 2021. Revo Digital
-# ---
-# Author: gabriele
-# File: pmv.sh
-# Project: mpes
-# Committed last: 2021/12/29 @ 126
-# ---
+# Copyright (c) 2021-2024. Cavallo StrateX
+#
+# Author: Gabriele Cavallo
 # Description:
+#
 #
 
 echo "Pamela installed version is: "

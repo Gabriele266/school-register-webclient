@@ -1,4 +1,12 @@
 
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 export {}
 /*
 export abstract class GenericList <T> {

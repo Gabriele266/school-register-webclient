@@ -1,12 +1,9 @@
 /*
- * Copyright (c) 2022. Revo Digital
- * ---
- * Author: gabriele
- * File: Entities.ts
- * Project: school-register-webclient
- * Committed last: 2022/5/26 @ 177
- * ---
+ * Copyright (c) 2022-2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
  * Description:
+ *
  */
 
 export interface Student {

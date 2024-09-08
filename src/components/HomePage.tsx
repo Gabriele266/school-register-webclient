@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 import axios from 'axios';
 import {StudentsSection} from "./students/StudentsSection";
 import {TeachersSection} from "./teachers/TeachersSection";

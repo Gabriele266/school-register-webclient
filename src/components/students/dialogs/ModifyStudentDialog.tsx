@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 import {Student} from '../../../domain/Entities';
 import {Button, Classes, Dialog, FormGroup, InputGroup, Intent} from '@blueprintjs/core';
 import {useCallback, useState} from 'react';

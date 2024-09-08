@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 import {Teacher} from "../../domain/Entities";
 
 interface Props {

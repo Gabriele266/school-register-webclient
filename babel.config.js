@@ -1,12 +1,9 @@
 /*
- * Copyright (c) 2022. Revo Digital
- * ---
- * Author: gabriele
- * File: babel.config.js
- * Project: mle-client-n
- * Committed last: 2022/5/5 @ 1252
- * ---
+ * Copyright (c) 2022-2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
  * Description:
+ *
  */
 
 module.exports = {

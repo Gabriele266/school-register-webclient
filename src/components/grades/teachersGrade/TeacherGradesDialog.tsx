@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 import {Student, Teacher} from "../../../domain/Entities";
 import {useEffect, useState} from "react";
 import {instance} from "../../HomePage";

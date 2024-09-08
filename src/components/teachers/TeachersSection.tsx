@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2024. Cavallo StrateX
+ *
+ * Author: Gabriele Cavallo
+ * Description:
+ *
+ */
+
 import {useCallback, useEffect, useState} from "react";
 import {Button, Intent, Spinner} from "@blueprintjs/core";
 import {Teacher} from "../../domain/Entities";
