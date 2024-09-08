@@ -25,7 +25,7 @@ export const StudentsSection = () => {
 
     const [selectedStudent, setSelectedStudent] = useState<Student>();
 
-    useEffect( () => {
+    useEffect(() => {
         (async () => {
             setIsLoading(true);
 
@@ -36,19 +36,28 @@ export const StudentsSection = () => {
         })();
     }, [setIsLoading, setStudents]);
 
+    const handleModify = useCallback((d: Student) => {
+        setStudents([...students.filter(it => it.id != d.id), d])
+    }, [students, setStudents])
 
     const handleCreate = useCallback((d: Student) => {
         setStudents([...students, d])
     }, [students, setStudents])
 
+    const handleDelete = useCallback(async (d: Student) => {
+        await instance.delete(`/students/${d.id}`);
+
+        setStudents(students.filter(it => it.id != d.id))
+    }, [students, setStudents]);
+
     return (
         <div className="flex-1">
-            <div className="text-center mt-10 font-bold">
+            <div className="text-center mt-10 font-bold mb-5">
                 Studenti iscritti
             </div>
             {
                 isLoading ? <Spinner/> :
-                    <div className="rounded-xl">
+                    <div className="border-solid border-2 overflow-auto h-80">
                         {
                             students.map(it => <StudentItem student={it}
                                                             actions={[<div>
@@ -64,35 +73,36 @@ export const StudentsSection = () => {
 
                                                                 <Button icon="trash" minimal intent={Intent.DANGER}
                                                                         onClick={async () => {
-                                                                            await instance.delete(`/students/${it.id}`);
+                                                                            await handleDelete(it)
                                                                         }}/>
-
                                                             </div>]}
                                                             showOnlyYear
                                                             showCompleteName
-                                                            styleType="flex justify-between gap-4 w-full bg-blue-400 p-2 text-white m-5 rounded-xl"
+                                                            styleType="flex justify-between gap-4 bg-blue-400 p-2 text-white m-5 rounded-xl"
                             />)
                         }
 
                         {
                             studentGradesVisible &&
-                            <StudentGradesDialog student={ selectedStudent as Student }
-                                                 isVisible={ studentGradesVisible }
-                                                 onClose={ () => setStudentGradesVisible(false) }/>
+                            <StudentGradesDialog student={selectedStudent as Student}
+                                                 isVisible={studentGradesVisible}
+                                                 onClose={() => setStudentGradesVisible(false)}/>
                         }
 
                         {
                             modifyStudentVisible &&
-                            <ModifyStudentDialog student={ selectedStudent as Student }
-                                                 isVisible={ modifyStudentVisible }
-                                                 onClose={ () => setModifyStudentVisible(false) }
-                                                 onModify={ it => {console.log(it);} }/>
+                            <ModifyStudentDialog student={selectedStudent as Student}
+                                                 isVisible={modifyStudentVisible}
+                                                 onClose={() => setModifyStudentVisible(false)}
+                                                 onModify={handleModify}/>
                         }
                     </div>
 
             }
             <div className="p-2 flex justify-end">
-                <Button icon="plus" onClick={ () => setCreateStudentVisible(true) }>
+                <Button icon="plus"
+                        onClick={() => setCreateStudentVisible(true)}
+                        intent={Intent.PRIMARY}>
                     Aggiungi studente
                 </Button>
             </div>

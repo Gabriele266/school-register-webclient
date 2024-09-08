@@ -34,6 +34,7 @@ export const ModifyStudentDialog = (props: Props) => {
         const student = {id: props.student.id, name, surname, email, birthDate, tel};
 
         await instance.post(`/students/update`, student);
+        props.onModify(student as Student);
 
         props.onClose();
     }, [name, surname, email, birthDate, tel]);
